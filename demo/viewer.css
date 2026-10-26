@@ -1,0 +1,26 @@
+/* The three viewers inside the demo window: white like the renders' background, loading and error
+   messages in the project page's type, the developer HUD hidden unless ?hud=1. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
+#canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#message { position: absolute; left: 8%; right: 8%; top: 50%; transform: translateY(-50%); z-index: 500; text-align: center;
+    color: #b8352c; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+#message:empty { display: none; }
+
+#loading-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; background: #fff; padding: 0 8%; text-align: center; }
+#loading-label { font-size: 13px; color: #8c8c8c; font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#loading-track { width: min(280px, 70vw); height: 3px; background: #e6e6e6; overflow: hidden; }
+#loading-bar { width: 0%; height: 100%; background: #2c9a4f; transition: width .15s ease; }
+
+#profiler, #controls { display: none; }
+body.hud #profiler { display: block; position: fixed; top: 8px; right: 8px; z-index: 1000; padding: 6px 9px; background: rgba(0, 0, 0, .75);
+    color: #46e35a; font: 11px/1.4 Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+body.hud #controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 1000;
+    padding: 6px 9px; background: rgba(0, 0, 0, .6); color: #aaa; font: 11px Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+body.hud #controls select, body.hud #controls button { font: inherit; background: #222; color: #eee; border: 1px solid #555; }
+body.hud #takes-ctl { position: relative; }
+body.hud #takes-panel { position: absolute; bottom: 130%; left: 0; display: flex; flex-direction: column; gap: 4px; max-height: 60vh;
+    overflow-y: auto; padding: 6px; background: rgba(0, 0, 0, .92); border: 1px solid #555; white-space: nowrap; }
+body.hud #takes-panel label { color: #eee; }

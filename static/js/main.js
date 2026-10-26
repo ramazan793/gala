@@ -1,5 +1,6 @@
-/* GALA project page: nav state, clips that play while visible, the speed counters, the method stages,
-   the result tabs, the blendshape slider, the Pareto build and the BibTeX copy button. No dependencies. */
+/* GALA project page: nav state, the live demo frame, the Video button, clips that play while visible, the speed
+   counters, the method stages, the result tabs, the blendshape slider, the Pareto build and the BibTeX copy
+   button. No dependencies. */
 (function () {
   'use strict';
 
@@ -34,8 +35,27 @@
       if (target) { sectionSpy.observe(target); }
     });
     // the sections without a nav entry clear or keep the nearest one
-    ['#top', '#speed'].forEach(function (id) { var t = $(id); if (t) { sectionSpy.observe(t); } });
+    ['#top', '#speed', '#abstract', '#acknowledgements'].forEach(function (id) { var t = $(id); if (t) { sectionSpy.observe(t); } });
   }
+
+  /* ---------------------------------------------------------- live demo: the frame takes the height its page reports */
+  var demoFrame = $('#demoFrame');
+  if (demoFrame) {
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || e.source !== demoFrame.contentWindow || !e.data || !e.data.galaDemo) { return; }
+      if (e.data.height > 0) { demoFrame.style.height = Math.ceil(e.data.height) + 'px'; }
+    });
+  }
+
+  /* ---------------------------------------------------------- the hero's Video button: scrolls to the player and starts it */
+  $$('a[data-play]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var v = document.getElementById(a.dataset.play);
+      if (!v) { return; }
+      var p = v.play();
+      if (p && p.catch) { p.catch(function () { /* refused: the controls stay */ }); }
+    });
+  });
 
   /* ---------------------------------------------------------- hero clip: a still for visitors who ask for less motion */
   var heroVideo = $('.hero__video');

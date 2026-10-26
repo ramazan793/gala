@@ -28,7 +28,7 @@
 
   --nav-h: 56px;
   --gutter: 24px;
-  /* the overview player is never taller than the window, with its heading and summary above it */
+  /* the overview player is never taller than the window, with its heading above it */
   --player-w: max(520px, calc((100vh - 315px) * 16 / 9));
 }
 
@@ -114,6 +114,9 @@ button { font: inherit; color: inherit; }
 .cells--links .is-soon em { font-style: normal; font-size: 12px; margin-left: 4px; }
 /* glyph in front of a link's label; it takes the label's colour */
 .ico { display: inline-block; height: 1.15em; width: auto; margin: -.2em 8px -.2em 0; vertical-align: -.04em; fill: currentColor; }
+.ico--play { transition: transform .2s ease; }
+.cells--links a:hover .ico--play { transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .ico--play { transition: none; } }
 
 /* ------------------------------------------------------------ hero */
 .hero {
@@ -207,10 +210,10 @@ button { font: inherit; color: inherit; }
 .frame--video { background: #000; border-color: var(--hair); max-width: var(--player-w); }
 .frame--video video { aspect-ratio: 16 / 9; }
 
-/* the nav link lands with the heading right under the bar, so heading, summary and player fit in one window */
+/* the nav link and the hero's Video button land with the heading right under the bar, so heading and player fit in one window */
 #video { scroll-margin-top: calc(8px - clamp(64px, 9vw, 112px)); }
 
-/* the one-paragraph summary above the player: a dark tag cell on a GALA-green panel, as wide as the player */
+/* the one-paragraph summary above the abstract: a dark tag cell on a GALA-green panel, as wide as the player */
 .tldr {
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   max-width: var(--player-w); margin: 0 0 22px;
@@ -222,6 +225,10 @@ button { font: inherit; color: inherit; }
   font-family: var(--font-head); font-size: 16px; letter-spacing: .02em; white-space: nowrap;
 }
 .tldr span { padding: 16px 22px 17px; font-size: clamp(17px, 1.55vw, 20px); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+
+/* ------------------------------------------------------------ live demo */
+/* demo/index.html, framed; it reports its height (main.js), these are the heights before it does */
+.demo-frame { display: block; width: 100%; height: 770px; border: 0; background: transparent; }
 
 /* ------------------------------------------------------------ abstract */
 .about { margin-top: clamp(32px, 5vw, 52px); }
@@ -487,6 +494,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; background: v
 /* short windows: the player is narrow there, so the summary above it takes a smaller size */
 @media (max-height: 780px) and (min-width: 641px) {
   .tldr span { padding: 13px 20px 14px; font-size: 17.5px; }
+}
+
+@media (max-width: 760px) {
+  .demo-frame { height: calc(100vw + 560px); }
 }
 
 @media (max-width: 860px) {

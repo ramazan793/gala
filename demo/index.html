@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALA: live demo</title>
+  <meta name="description" content="GALA running live in your web browser: AGORA, FlexAvatar and DynaAvatar animated by one shared blendshape basis and a shallow network, as WebGL2 shader passes.">
+  <link rel="icon" type="image/svg+xml" href="../static/img/favicon.svg">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>if (/[?&]embed=1/.test(location.search)) document.documentElement.className = 'embed';</script>
+</head>
+<body>
+
+<!-- the page on its own (not framed): a slim bar back to the project page -->
+<header class="bar">
+  <div class="bar__inner">
+    <a class="bar__brand" href="../">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#B8352C"/><rect x="11" y="11" width="10" height="10" fill="#2B85C4"/><rect x="20" y="20" width="10" height="10" fill="#2C9A4F"/></svg>
+      <span>GALA</span><i>live demo</i>
+    </a>
+    <a class="bar__back" href="../">Project page</a>
+  </div>
+</header>
+
+<main class="demo" id="demo">
+  <div class="tabs demo__tabs" role="tablist" aria-label="Host model">
+    <button class="tab tab--host" type="button" role="tab" data-m="agora"><b>AGORA</b><span>Face 3D GAN (CNN)</span></button>
+    <button class="tab tab--host" type="button" role="tab" data-m="flex"><b>FlexAvatar</b><span>One-shot 3D head transformer</span></button>
+    <button class="tab tab--host" type="button" role="tab" data-m="dyna"><b>DynaAvatar</b><span>Clothed full-body transformer</span></button>
+  </div>
+
+  <div class="win">
+    <div class="screen" id="stage" data-phase="poster">
+      <img class="screen__poster" id="poster" alt="" decoding="async">
+      <!-- before the start: the still, the button and what it downloads -->
+      <div class="screen__cover" id="cover">
+        <button class="run" id="run" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>
+          <span>Run live in your browser</span>
+        </button>
+        <p class="run__meta" id="runMeta"></p>
+      </div>
+      <!-- while the viewer downloads -->
+      <div class="screen__load" id="load">
+        <p id="loadText">Downloading</p>
+        <div class="screen__track"><i id="loadBar"></i></div>
+      </div>
+      <!-- no WebGL2, or the viewer stopped: the phone recording instead -->
+      <div class="screen__err" id="err">
+        <p id="errText"></p>
+        <video id="errVideo" muted loop playsinline preload="none"></video>
+      </div>
+      <span class="hud screen__fps" id="fps"><i class="dot" aria-hidden="true"></i><span id="fpsText">live</span></span>
+      <div class="screen__tools">
+        <button class="tool" id="pause" type="button" aria-label="Pause" title="Pause">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>
+        </button>
+        <button class="tool" id="full" type="button" aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4v1.5H3.5V6zM10 2h4v4h-1.5V3.5H10zM14 10v4h-4v-1.5h2.5V10zM6 14H2v-4h1.5v2.5H6z"/></svg>
+        </button>
+        <a class="tool" id="open" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5h-1.5V4.6L8 9.1 6.9 8l4.5-4.5H9zM2 4h5v1.5H3.5v7h7V9H12v5H2z"/></svg>
+        </a>
+      </div>
+      <p class="screen__hint" id="hint"></p>
+    </div>
+
+    <aside class="side" id="side" aria-label="Demo controls">
+      <section class="ctl" id="ctlId">
+        <h3 class="ctl__title">Identity</h3>
+        <div class="thumbs" id="ids"></div>
+      </section>
+      <section class="ctl" id="ctlMotion">
+        <h3 class="ctl__title" id="motionTitle">Motion</h3>
+        <div class="chips" id="motion"></div>
+      </section>
+      <section class="ctl ctl--row" id="ctlView">
+        <div id="ctlPeople">
+          <h3 class="ctl__title">People</h3>
+          <div class="seg" id="people"></div>
+        </div>
+        <div>
+          <h3 class="ctl__title">Camera</h3>
+          <div class="seg" id="cam"></div>
+        </div>
+      </section>
+      <section class="speed" id="speed" aria-label="CPU time per animation step, from the paper"></section>
+    </aside>
+  </div>
+
+  <p class="demo__foot">
+    Runs on your device: GALA’s shallow network and linear blend are WebGL2 shader passes, and the host network
+    never runs. The first start downloads the selected model.
+  </p>
+</main>
+
+<script src="demo.js"></script>
+</body>
+</html>

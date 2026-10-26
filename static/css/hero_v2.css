@@ -1,6 +1,6 @@
 /* v2 of the page (index_v2.html, <body class="v2">), on top of style.css.
    1. The top: no clip behind the title; the mark, the name, the title, the authors and the links are centred on
-      white, and the block is only as tall as its content, so the video section shows below it.
+      white, and the block is only as tall as its content, so the live demo shows below it.
    2. The rest: headings, the player, the abstract and every block narrower than the page are centred. */
 
 /* ------------------------------------------------------------ 1. top of the page */
@@ -35,10 +35,10 @@
 .v2 .h2::before { position: static; display: inline-block; margin-right: .45em; vertical-align: .09em; }
 .v2 .h3 { text-align: center; text-wrap: balance; }
 
-/* the video section has no heading in v2: the summary and the player follow the links directly */
-.v2 #video { padding-top: clamp(40px, 5vw, 64px); scroll-margin-top: calc(-1 * clamp(40px, 5vw, 64px)); }
-/* the player is as wide as the window's height allows, now that only the summary sits above it */
-.v2 { --player-w: max(520px, calc((100vh - 250px) * 16 / 9)); }
+/* the live demo follows the links directly; its nav link lands with the heading right under the bar */
+.v2 #demo { padding-top: clamp(40px, 5vw, 64px); scroll-margin-top: calc(8px - clamp(40px, 5vw, 64px)); }
+/* the overview player (before BibTeX) is as wide as the window's height allows under its heading */
+.v2 { --player-w: max(520px, calc((100vh - 170px) * 16 / 9)); }
 
 /* blocks that are narrower than the page sit in the middle */
 .v2 .tldr, .v2 .frame--video, .v2 .abstract, .v2 .lead, .v2 .note, .v2 .unseen, .v2 .blend,

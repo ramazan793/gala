@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>GALA · DynaAvatar, live</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="../viewer.css" />
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="message"></div>
+    <div id="loading-overlay">
+        <div id="loading-label">Loading…</div>
+        <div id="loading-track"><div id="loading-bar"></div></div>
+    </div>
+    <!-- the viewer's own HUD and controls: hidden on the page (the frame drives it), ?hud=1 shows them -->
+    <div id="profiler">
+        <div>FPS (VSync capped): <span id="fps-val">--</span></div>
+        <div>Pose updates: <span id="ups-val">--</span> /s</div>
+        <div>Full latency: <span id="latency-val">--</span> ms</div>
+        <div><span id="mlp-label">MLP (regressor)</span>: <span id="mlp-val">--</span> ms</div>
+        <div>Basis + sort: <span id="basis-val">--</span> ms</div>
+        <div>Render: <span id="render-val">--</span> ms</div>
+        <div>Frame: <span id="frame-val">0</span> / <span id="total-val">0</span></div>
+        <div>Max FPS: <span id="maxfps-val">--</span></div>
+    </div>
+    <div id="controls">
+        <span>rung</span> <select id="data-select"></select>
+        <span>basis</span> <select id="basis-select"></select>
+        <span>persons</span> <select id="persons-select"></select>
+        <details id="takes-ctl"><summary>takes</summary>
+            <div id="takes-panel"><div id="takes-list"></div><button id="takes-apply">apply</button></div>
+        </details>
+        <label id="id-ctl"><span>id</span> <select id="id-select"></select></label>
+        <label id="seq-ctl"><span>seq</span> <select id="seq-select"></select></label>
+        <button id="coef-btn">deployed/oracle</button>
+        <button id="cam-btn">tracked/free</button>
+        <button id="sort-btn">sort</button>
+        <button id="aa-btn">aa</button>
+    </div>
+    <script>if (/[?&]hud=1/.test(location.search)) document.body.classList.add('hud');</script>
+    <script src="infer.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
