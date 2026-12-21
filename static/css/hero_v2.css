@@ -27,6 +27,19 @@
 .hero--v2 .authors a { padding: 7px 16px; text-align: center; }
 .hero--v2 .authors b { font-size: 18px; }
 .hero--v2 .authors i { font-size: 15.5px; }
+/* the venue, under the subtitle: a black tag (ICLR 2027) and the conference's full name under it */
+.venue { margin: 22px 0 0; }
+.venue b {
+  display: block; width: fit-content; margin: 0 auto; padding: 12px 22px;
+  background: var(--ink); color: #fff;
+  font-family: var(--font-head); font-size: clamp(18px, 2vw, 24px); line-height: 1; letter-spacing: .03em;
+}
+.venue span {
+  display: block; margin-top: 11px;
+  font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--grey); text-wrap: balance;
+}
+
 .hero--v2 .cells--links { margin-top: clamp(24px, 3.5vh, 34px); }
 
 /* ------------------------------------------------------------ 2. the sections */
@@ -75,4 +88,5 @@
   .hero--v2 .authors a { padding: 6px 10px; }
   .hero--v2 .authors b { font-size: 16.5px; }
   .hero--v2 .authors i { font-size: 14.5px; }
+  .venue span { font-size: 12.5px; }
 }
