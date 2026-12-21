@@ -3,6 +3,8 @@
   Gaussian Blendshape Distillation for Real-Time Avatars
 </h1>
 
+<h3 align="center">ICLR 2027</h3>
+
 <p align="center">
   <a href="https://ramazan793.github.io/">Ramazan Fazylov</a> &nbsp;·&nbsp;
   <a href="https://scholar.google.com/citations?user=3Bawtm4AAAAJ">Stamatis Lefkimmiatis</a> &nbsp;·&nbsp;
