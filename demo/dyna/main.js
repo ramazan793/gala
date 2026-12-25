@@ -870,8 +870,13 @@ ${CLIP === null ? '' : `    scaling = clamp(scaling, 0.0, ${CLIP.toFixed(8)});`}
     // canonical mean = query_points + offset_xyz + expr_dirs . expr + blend_offset
     vec3 e = vec3(0.0);
     if (slot != ${NO_SLOT}) {
-        for (int i = 0; i < ${EDIM}; i++)
-            e += u_expr_c[i >> 2][i & 3] * texelFetch(u_expr, tc(i * ${M} + slot), 0).xyz;
+        // The block's vec4 is copied into a local before its component is taken.  Indexing a uniform-block
+        // vec4 and a local vec4 (sk4[c] below) with a non-constant index in one shader makes ANGLE's
+        // Direct3D translator emit its helper function twice, and Windows then cannot compile the shader.
+        for (int i = 0; i < ${EDIM}; i++) {
+            vec4 ec = u_expr_c[i >> 2];
+            e += ec[i & 3] * texelFetch(u_expr, tc(i * ${M} + slot), 0).xyz;
+        }
     }
     vec3 mean = geom.xyz + phi_xyz + e + blend_offset;
     vec3 pos = mean;
